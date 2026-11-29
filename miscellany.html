@@ -231,6 +231,27 @@
   .likes-person:hover {
     border-color: var(--glow, #7798AB);
   }
+  /* Coby's name turns into a heart on hover (borrowed from coby.lk) */
+  .heart-name { display: inline-flex; align-items: baseline; }
+  .heart-name .hn-c,
+  .heart-name .hn-o {
+    position: relative;
+    display: inline-block;
+    transition: transform .45s cubic-bezier(.22, 1, .36, 1);
+  }
+  .heart-name .hn-a,
+  .heart-name .hn-b { display: inline-block; transition: opacity .3s; }
+  .heart-name .hn-b { position: absolute; top: 0; left: 0; opacity: 0; }
+  .heart-name .hn-o .hn-b { transform: rotate(-90deg); }
+  .heart-name .hn-by { display: inline-block; transition: opacity .2s; }
+  .heart-name:hover .hn-a,
+  .heart-name:hover .hn-by { opacity: 0; }
+  .heart-name:hover .hn-b { opacity: 1; }
+  .heart-name:hover .hn-c { transform: translateX(0.6em); }
+  .heart-name:hover .hn-o { transform: translateX(0.6em) rotate(90deg); }
+  @media (prefers-reduced-motion: reduce) {
+    .heart-name .hn-c, .heart-name .hn-o, .heart-name .hn-a, .heart-name .hn-b, .heart-name .hn-by { transition: none; }
+  }
   /* ── Essays ── */
   .likes-essay {
     display: block;
@@ -267,7 +288,7 @@
     <a class="likes-person" href="https://aeliyagrover.vercel.app/index.html" target="_blank" rel="noopener" style="--glow: #C3DBC5">Aeliya</a>
     <a class="likes-person" href="https://jcksanderson.com/" target="_blank" rel="noopener" style="--glow: #FF8484">Jack</a>
     <a class="likes-person" href="https://rociopv.com/" target="_blank" rel="noopener" style="--glow: #114B5F">Rocio</a>
-    <a class="likes-person" href="https://coby.lk/" target="_blank" rel="noopener" style="--glow: #574B60">Coby</a>
+    <a class="likes-person heart-name" href="https://coby.lk/" target="_blank" rel="noopener" style="--glow: #574B60" aria-label="Coby"><span class="hn-c" aria-hidden="true"><span class="hn-a">C</span><span class="hn-b">&lt;</span></span><span class="hn-o" aria-hidden="true"><span class="hn-a">o</span><span class="hn-b">3</span></span><span class="hn-by" aria-hidden="true">by</span></a>
     <a class="likes-person" href="https://christinecorry.github.io/" target="_blank" rel="noopener" style="--glow: #C3DBC5">Christine</a>
     <a class="likes-person" href="https://haleyc0pter.github.io/index.html" target="_blank" rel="noopener" style="--glow: #FF8484">Haley</a>
     <a class="likes-person" href="https://total-anayalation.github.io/index.html" target="_blank" rel="noopener" style="--glow: #114B5F">Anaya</a>
