@@ -158,19 +158,6 @@ html.dark {
   display: inline-block;
   margin: 0 8px;
 }
-.home-tagline {
-  font-family: 'EB Garamond', Georgia, serif;
-  font-size: 1.1rem;
-  color: var(--muted);
-  max-width: 34em;
-  margin: 0 auto 0.9em;
-  line-height: 1.5;
-}
-.home-tagline a {
-  display: inline;
-  margin: 0;
-  color: inherit;
-}
 
 /* ── About ── */
 .about-layout {
